@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="./"><meta name="up-google" content="1"><script>(function () {
+  function check() {
+    fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.v === 'f6f4acf79f' || sessionStorage.getItem('up-version') === d.v) return;
+      sessionStorage.setItem('up-version', d.v);
+      return fetch(location.href, { cache: 'reload' }).then(function () { location.reload(); });
+    }).catch(function () {});
+  }
+  check();
+  addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+})();</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Techniques · UP Academy</title>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=f6f4acf79f"><link rel="stylesheet" href="portal.css?v=f6f4acf79f">
+</head>
+<body>
+<main>
+  <div class="page-head"><div><h1 data-i18n="nav_sales"></h1><div class="muted" data-i18n="p_desc_sales"></div></div></div>
+  <!-- This repository is public: lesson content belongs in the private backend, never in this file. -->
+  <div class="card" style="text-align:center"><h2 data-i18n="p_soon"></h2><p class="muted" data-i18n="p_sales_empty"></p></div>
+</main>
+<script type="module">
+  import { boot } from './core.js?v=f6f4acf79f';
+  await boot({ active: 'sales' });
+</script>
+</body>
+</html>

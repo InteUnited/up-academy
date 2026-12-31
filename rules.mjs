@@ -5,11 +5,12 @@ export const ROLES = ['staff', 'moderator', 'admin'];
 // Older accounts may list several roles, or one that no longer exists: the highest one counts.
 export const roleOf = u => (u.roles.includes('admin') ? 'admin' : u.roles.includes('moderator') ? 'moderator' : 'staff');
 
-// The three training tools. Every account can open all of them.
+// The training tools. Every account can open all of them.
 export const MODULES = [
   { id: 'academy', href: 'academy', icon: '🎓' },
   { id: 'sandbox', href: 'sandbox', icon: '🧾' },
   { id: 'decks', href: 'decks', icon: '📊' },
+  { id: 'sales', href: 'sales', icon: '🤝' },
 ];
 
 export const isAdmin = u => !!u.owner || roleOf(u) === 'admin';

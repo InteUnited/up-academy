@@ -3,7 +3,7 @@ export const PORTAL = {
   en: {
     app_name: 'UP Academy',
 
-    nav_training: 'Training', p_desc_training: 'UP Academy, 1C practice and slide decks.', nav_academy: 'UP Academy', nav_sandbox: '1C Sandbox', nav_decks: 'Slide decks',
+    nav_training: 'Training', p_desc_training: 'UP Academy, 1C practice, technical slide decks and sales techniques.', nav_academy: 'UP Academy', nav_sandbox: '1C Sandbox', nav_decks: 'Technical Slide Decks', nav_sales: 'Sales Techniques', p_desc_sales: 'How to sell our products and work with customers.', p_soon: 'Coming soon', p_sales_empty: 'This module is being prepared. Check back soon.',
     nav_report_card: 'Report card', nav_users: 'Settings', login_title: 'Sign in to UP Academy',
     role_moderator: 'Moderator', p_edit: 'Edit', p_edit_user: 'Edit employee', role_owner: 'Owner', users_title: 'Settings', users_sub: 'Your team and who can get in.', users_sub_mine: 'You sign in with your Google account.', p_desc_my_grades: 'Your grades and training progress.', p_my_grades_sub: 'Your grades and every attempt.',
     p_desc_academy: 'Training course with quizzes, midpoint and final test.', p_desc_sandbox: 'Practice entering orders in a copy of 1C.',
@@ -12,7 +12,7 @@ export const PORTAL = {
     p_prog_academy: '{n} of {total} modules passed', p_prog_sandbox: '{n} orders, {avg}% average', p_prog_none: 'No orders yet',
     p_prog_decks: '{n} of {total} reviewed',
     p_app_note: 'Your progress is saved to your portal account.', p_saving: 'Saving…', p_saved: 'Saved', p_not_saved: 'Not saved yet. Trying again.',
-    p_decks_title: 'Training slide decks', p_all_topics: 'All topics', p_open_slides: 'Open in Google Slides', p_mark_done: 'Mark as reviewed', p_unmark: 'Remove reviewed mark',
+    p_decks_title: 'Technical Slide Decks', p_all_topics: 'All topics', p_open_slides: 'Open in Google Slides', p_mark_done: 'Mark as reviewed', p_unmark: 'Remove reviewed mark',
     p_reports_title: 'Report card', p_reports_sub: 'Click a person to see every attempt and what they missed.', p_export: 'Export CSV', p_search: 'Search by name',
     p_people: 'Active people', p_person: 'Person', p_modules: 'Modules passed', p_quiz: 'Quiz average', p_mid: 'Midpoint', p_final: 'Final',
     p_orders: '1C orders', p_order_avg: '1C average', p_decks_col: 'Decks', p_last: 'Last active',
@@ -40,7 +40,7 @@ export const PORTAL = {
   ru: {
     app_name: 'UP Academy',
 
-    nav_training: 'Обучение', p_desc_training: 'UP Academy, тренажёр 1С и презентации.', nav_academy: 'UP Academy', nav_sandbox: 'Тренажёр 1С', nav_decks: 'Презентации',
+    nav_training: 'Обучение', p_desc_training: 'UP Academy, тренажёр 1С, технические презентации и техники продаж.', nav_academy: 'UP Academy', nav_sandbox: 'Тренажёр 1С', nav_decks: 'Технические презентации', nav_sales: 'Техники продаж', p_desc_sales: 'Как продавать нашу продукцию и работать с клиентами.', p_soon: 'Скоро', p_sales_empty: 'Этот модуль готовится. Загляните позже.',
     nav_report_card: 'Табель', nav_users: 'Настройки', login_title: 'Вход в UP Academy',
     role_moderator: 'Модератор', p_edit: 'Изменить', p_edit_user: 'Изменить сотрудника', role_owner: 'Владелец', users_title: 'Настройки', users_sub: 'Ваша команда и доступ к сайту.', users_sub_mine: 'Вы входите через аккаунт Google.', p_desc_my_grades: 'Ваши оценки и прогресс обучения.', p_my_grades_sub: 'Ваши оценки и все попытки.',
     p_desc_academy: 'Учебный курс с тестами, промежуточным и итоговым экзаменом.', p_desc_sandbox: 'Тренировка ввода заказов в копии 1С.',
@@ -49,7 +49,7 @@ export const PORTAL = {
     p_prog_academy: 'Пройдено модулей: {n} из {total}', p_prog_sandbox: 'Заказов: {n}, в среднем {avg}%', p_prog_none: 'Заказов пока нет',
     p_prog_decks: 'Просмотрено: {n} из {total}',
     p_app_note: 'Ваш прогресс сохраняется в вашей учётной записи портала.', p_saving: 'Сохранение…', p_saved: 'Сохранено', p_not_saved: 'Пока не сохранено. Повторяем.',
-    p_decks_title: 'Учебные презентации', p_all_topics: 'Все темы', p_open_slides: 'Открыть в Google Slides', p_mark_done: 'Отметить как просмотренное', p_unmark: 'Снять отметку',
+    p_decks_title: 'Технические презентации', p_all_topics: 'Все темы', p_open_slides: 'Открыть в Google Slides', p_mark_done: 'Отметить как просмотренное', p_unmark: 'Снять отметку',
     p_reports_title: 'Табель', p_reports_sub: 'Нажмите на сотрудника, чтобы увидеть все попытки и ошибки.', p_export: 'Выгрузить CSV', p_search: 'Поиск по имени',
     p_people: 'Активные сотрудники', p_person: 'Сотрудник', p_modules: 'Модули', p_quiz: 'Средний балл', p_mid: 'Промежуточный', p_final: 'Итоговый',
     p_orders: 'Заказы 1С', p_order_avg: 'Средний по 1С', p_decks_col: 'Презентации', p_last: 'Последний вход',

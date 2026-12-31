@@ -4,7 +4,7 @@
 <meta charset="utf-8"><base href="./"><meta name="up-google" content="1"><script>(function () {
   function check() {
     fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.v === 'c2849b8c24' || sessionStorage.getItem('up-version') === d.v) return;
+      if (d.v === 'f6f4acf79f' || sessionStorage.getItem('up-version') === d.v) return;
       sessionStorage.setItem('up-version', d.v);
       return fetch(location.href, { cache: 'reload' }).then(function () { location.reload(); });
     }).catch(function () {});
@@ -13,7 +13,7 @@
   addEventListener('pageshow', function (e) { if (e.persisted) check(); });
 })();</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Training · UP Academy</title>
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=c2849b8c24"><link rel="stylesheet" href="portal.css?v=c2849b8c24">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=f6f4acf79f"><link rel="stylesheet" href="portal.css?v=f6f4acf79f">
 </head>
 <body>
 <main>
@@ -21,8 +21,8 @@
   <div class="hub-grid" id="tools"></div>
 </main>
 <script type="module">
-  import { boot, api, t, esc, onLang, portal } from './core.js?v=c2849b8c24';
-  import { MODULES } from './rules.mjs?v=c2849b8c24';
+  import { boot, api, t, esc, onLang, portal } from './core.js?v=f6f4acf79f';
+  import { MODULES } from './rules.mjs?v=f6f4acf79f';
   await boot({ active: 'training' });
   // The boxes show at once; each person's progress fills in when it arrives.
   let cat = null, academy = {}, sandbox = {}, decks = {};
@@ -31,6 +31,7 @@
     const mods = cat ? cat.academy.filter(i => /^m\d/.test(i.id)) : [];
     const orders = sandbox.data || [];
     const progress = cat ? {
+      sales: t('p_soon'),
       academy: t('p_prog_academy', { n: mods.filter(i => results[i.id]?.pass).length, total: mods.length }),
       sandbox: orders.length ? t('p_prog_sandbox', { n: orders.length, avg: Math.round(orders.reduce((a, o) => a + o.score, 0) / orders.length) }) : t('p_prog_none'),
       decks: t('p_prog_decks', { n: Object.keys(decks.data?.done || {}).length, total: cat.decks.length }),
