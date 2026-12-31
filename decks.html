@@ -4,7 +4,7 @@
 <meta charset="utf-8"><base href="./"><meta name="up-google" content="1"><script>(function () {
   function check() {
     fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.v === '3f25303887' || sessionStorage.getItem('up-version') === d.v) return;
+      if (d.v === 'c2849b8c24' || sessionStorage.getItem('up-version') === d.v) return;
       sessionStorage.setItem('up-version', d.v);
       return fetch(location.href, { cache: 'reload' }).then(function () { location.reload(); });
     }).catch(function () {});
@@ -13,7 +13,7 @@
   addEventListener('pageshow', function (e) { if (e.persisted) check(); });
 })();</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slide decks · UP Academy</title>
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=3f25303887"><link rel="stylesheet" href="portal.css?v=3f25303887">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=c2849b8c24"><link rel="stylesheet" href="portal.css?v=c2849b8c24">
 </head>
 <body>
 <main>
@@ -29,7 +29,7 @@
   <div class="deck-grid" id="list"></div>
 </main>
 <script type="module">
-  import { boot, api, t, esc, onLang, toast } from './core.js?v=3f25303887';
+  import { boot, api, t, esc, onLang, toast } from './core.js?v=c2849b8c24';
   await boot({ active: 'decks' });
   const [{ decks }, saved] = await Promise.all([api('/api/portal/catalog'), api('/api/portal/state/decks')]);
   const done = saved.data?.done || {};

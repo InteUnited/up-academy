@@ -4,7 +4,7 @@
 <meta charset="utf-8"><base href="./"><meta name="up-google" content="1"><script>(function () {
   function check() {
     fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.v === '3f25303887' || sessionStorage.getItem('up-version') === d.v) return;
+      if (d.v === 'c2849b8c24' || sessionStorage.getItem('up-version') === d.v) return;
       sessionStorage.setItem('up-version', d.v);
       return fetch(location.href, { cache: 'reload' }).then(function () { location.reload(); });
     }).catch(function () {});
@@ -13,7 +13,7 @@
   addEventListener('pageshow', function (e) { if (e.persisted) check(); });
 })();</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in · UP Academy</title>
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=3f25303887"><link rel="stylesheet" href="portal.css?v=3f25303887">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=c2849b8c24"><link rel="stylesheet" href="portal.css?v=c2849b8c24">
 </head>
 <body>
 <div class="login-wrap">
@@ -28,12 +28,13 @@
     <div id="msg" class="alert hidden" role="status" style="margin-top:14px"></div>
     <div class="row" style="margin-top:18px">
       <button class="lang-btn" type="button" id="lang"><span aria-hidden="true">🌐</span><span data-i18n="lang_switch"></span></button>
+      <span class="spacer"></span><a class="small muted" href="privacy" data-i18n="login_privacy"></a>
     </div>
   </div>
 </div>
 <script type="module">
-  import { applyI18n, toggleLang, onLang, lang, api, errorText, t } from './core.js?v=3f25303887';
-  import { CLIENT_ID, API_URL } from './config.js?v=3f25303887';
+  import { applyI18n, toggleLang, onLang, lang, api, errorText, t } from './core.js?v=c2849b8c24';
+  import { CLIENT_ID, API_URL } from './config.js?v=c2849b8c24';
   const box = document.getElementById('google'), msg = document.getElementById('msg');
   const say = (text, cls) => { msg.textContent = text; msg.className = 'alert ' + cls; };
   let status = null;                         // re-shown in the other language when it is switched
