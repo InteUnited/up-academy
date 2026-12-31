@@ -1,6 +1,6 @@
 // Backend for the site when accounts and grades live in a Google Sheet.
 // Resolves { status, data } for the portal's /api routes.
-import { API_URL } from './config.js?v=f2e8c73f66';
+import { API_URL } from './config.js?v=3f25303887';
 
 const TOKEN_KEY = 'up_token';
 const token = () => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; } };

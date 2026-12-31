@@ -4,7 +4,7 @@
 <meta charset="utf-8"><base href="./"><meta name="up-google" content="1"><script>(function () {
   function check() {
     fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.v === 'f2e8c73f66' || sessionStorage.getItem('up-version') === d.v) return;
+      if (d.v === '3f25303887' || sessionStorage.getItem('up-version') === d.v) return;
       sessionStorage.setItem('up-version', d.v);
       return fetch(location.href, { cache: 'reload' }).then(function () { location.reload(); });
     }).catch(function () {});
@@ -13,7 +13,7 @@
   addEventListener('pageshow', function (e) { if (e.persisted) check(); });
 })();</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Training · UP Academy</title>
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=f2e8c73f66"><link rel="stylesheet" href="portal.css?v=f2e8c73f66">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=3f25303887"><link rel="stylesheet" href="portal.css?v=3f25303887">
 </head>
 <body>
 <main>
@@ -21,8 +21,8 @@
   <div class="hub-grid" id="tools"></div>
 </main>
 <script type="module">
-  import { boot, api, t, esc, onLang, portal } from './core.js?v=f2e8c73f66';
-  import { MODULES } from './rules.mjs?v=f2e8c73f66';
+  import { boot, api, t, esc, onLang, portal } from './core.js?v=3f25303887';
+  import { MODULES } from './rules.mjs?v=3f25303887';
   await boot({ active: 'training' });
   // The boxes show at once; each person's progress fills in when it arrives.
   let cat = null, academy = {}, sandbox = {}, decks = {};

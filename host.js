@@ -1,7 +1,7 @@
 // Frame page for a training app: loads this person's progress, hands it to the
 // app, and saves every change back.
-import { boot, api, t, toast, GOOGLE } from './core.js?v=f2e8c73f66';
-import { stateKey } from './rules.mjs?v=f2e8c73f66';
+import { boot, api, t, toast, GOOGLE } from './core.js?v=3f25303887';
+import { stateKey } from './rules.mjs?v=3f25303887';
 
 export async function hostApp(appId) {
   const user = await boot({ active: appId });
