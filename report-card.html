@@ -4,7 +4,7 @@
 <meta charset="utf-8"><base href="./"><meta name="up-google" content="1"><script>(function () {
   function check() {
     fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.v === '49d3f97abf' || sessionStorage.getItem('up-version') === d.v) return;
+      if (d.v === 'f2e8c73f66' || sessionStorage.getItem('up-version') === d.v) return;
       sessionStorage.setItem('up-version', d.v);
       return fetch(location.href, { cache: 'reload' }).then(function () { location.reload(); });
     }).catch(function () {});
@@ -13,7 +13,7 @@
   addEventListener('pageshow', function (e) { if (e.persisted) check(); });
 })();</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Report card · UP Academy</title>
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=49d3f97abf"><link rel="stylesheet" href="portal.css?v=49d3f97abf">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=f2e8c73f66"><link rel="stylesheet" href="portal.css?v=f2e8c73f66">
 </head>
 <body>
 <main>
@@ -24,7 +24,7 @@
   <div class="card hidden" id="detail"></div>
 </main>
 <script type="module">
-  import { boot, api, t, esc, onLang, fmtDate, portal } from './core.js?v=49d3f97abf';
+  import { boot, api, t, esc, onLang, fmtDate, portal } from './core.js?v=f2e8c73f66';
   const me = await boot({ active: 'report_card' });
   const data = await api('/api/portal/report');
   const $ = id => document.getElementById(id);

@@ -4,7 +4,7 @@
 <meta charset="utf-8"><base href="./"><meta name="up-google" content="1"><script>(function () {
   function check() {
     fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.v === '49d3f97abf' || sessionStorage.getItem('up-version') === d.v) return;
+      if (d.v === 'f2e8c73f66' || sessionStorage.getItem('up-version') === d.v) return;
       sessionStorage.setItem('up-version', d.v);
       return fetch(location.href, { cache: 'reload' }).then(function () { location.reload(); });
     }).catch(function () {});
@@ -13,7 +13,7 @@
   addEventListener('pageshow', function (e) { if (e.persisted) check(); });
 })();</script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in · UP Academy</title>
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=49d3f97abf"><link rel="stylesheet" href="portal.css?v=49d3f97abf">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=f2e8c73f66"><link rel="stylesheet" href="portal.css?v=f2e8c73f66">
 </head>
 <body>
 <div class="login-wrap">
@@ -32,8 +32,8 @@
   </div>
 </div>
 <script type="module">
-  import { applyI18n, toggleLang, onLang, lang, api, errorText, t } from './core.js?v=49d3f97abf';
-  import { CLIENT_ID, API_URL } from './config.js?v=49d3f97abf';
+  import { applyI18n, toggleLang, onLang, lang, api, errorText, t } from './core.js?v=f2e8c73f66';
+  import { CLIENT_ID, API_URL } from './config.js?v=f2e8c73f66';
   const box = document.getElementById('google'), msg = document.getElementById('msg');
   const say = (text, cls) => { msg.textContent = text; msg.className = 'alert ' + cls; };
   let status = null;                         // re-shown in the other language when it is switched

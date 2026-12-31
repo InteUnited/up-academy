@@ -1,4 +1,4 @@
-import { PORTAL } from './strings.js?v=49d3f97abf';
+import { PORTAL } from './strings.js?v=f2e8c73f66';
 // English / Russian dictionary for every screen of the portal.
 // Add a key in both languages; use {name} placeholders for values.
 export const DICT = {

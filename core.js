@@ -1,6 +1,6 @@
 // Shared runtime for every portal page: language, API, top bar, helpers.
-import { DICT } from './i18n.js?v=49d3f97abf';
-import { roleOf } from './rules.mjs?v=49d3f97abf';
+import { DICT } from './i18n.js?v=f2e8c73f66';
+import { roleOf } from './rules.mjs?v=f2e8c73f66';
 
 // ---------- language ----------
 const LANG_KEY = 'up_lang';
@@ -44,8 +44,8 @@ export const STATIC = !!document.querySelector('meta[name="up-static"]');
 export const GOOGLE = !!document.querySelector('meta[name="up-google"]');
 
 async function send(path, { method, body }) {
-  if (GOOGLE) return (await import('./sheets-api.js?v=49d3f97abf')).sheetsApi(path, { method, body });
-  if (STATIC) return (await import('./demo-api.js?v=49d3f97abf')).demoApi(path, { method, body });
+  if (GOOGLE) return (await import('./sheets-api.js?v=f2e8c73f66')).sheetsApi(path, { method, body });
+  if (STATIC) return (await import('./demo-api.js?v=f2e8c73f66')).demoApi(path, { method, body });
   const opts = { method, headers: {}, credentials: 'same-origin' };
   if (body !== undefined) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
   const res = await fetch(new URL(path.replace(/^\//, ''), document.baseURI), opts);
@@ -63,7 +63,7 @@ export async function api(path, { method = 'GET', body, form } = {}) {
 }
 
 export async function resetDemo() {
-  await (await import('./demo-api.js?v=49d3f97abf')).resetDemo();
+  await (await import('./demo-api.js?v=f2e8c73f66')).resetDemo();
   location.href = 'login';
 }
 
