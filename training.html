@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="./"><meta name="up-google" content="1"><script>(function () {
+  function check() {
+    fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.v === '49d3f97abf' || sessionStorage.getItem('up-version') === d.v) return;
+      sessionStorage.setItem('up-version', d.v);
+      return fetch(location.href, { cache: 'reload' }).then(function () { location.reload(); });
+    }).catch(function () {});
+  }
+  check();
+  addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+})();</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training · UP Academy</title>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=49d3f97abf"><link rel="stylesheet" href="portal.css?v=49d3f97abf">
+</head>
+<body>
+<main>
+  <div class="page-head"><div><h1 data-i18n="nav_training"></h1><div class="muted" data-i18n="p_desc_training"></div></div></div>
+  <div class="hub-grid" id="tools"></div>
+</main>
+<script type="module">
+  import { boot, api, t, esc, onLang, portal } from './core.js?v=49d3f97abf';
+  import { MODULES } from './rules.mjs?v=49d3f97abf';
+  await boot({ active: 'training' });
+  // The boxes show at once; each person's progress fills in when it arrives.
+  let cat = null, academy = {}, sandbox = {}, decks = {};
+  function render() {
+    const results = academy.data?.results || {};
+    const mods = cat ? cat.academy.filter(i => /^m\d/.test(i.id)) : [];
+    const orders = sandbox.data || [];
+    const progress = cat ? {
+      academy: t('p_prog_academy', { n: mods.filter(i => results[i.id]?.pass).length, total: mods.length }),
+      sandbox: orders.length ? t('p_prog_sandbox', { n: orders.length, avg: Math.round(orders.reduce((a, o) => a + o.score, 0) / orders.length) }) : t('p_prog_none'),
+      decks: t('p_prog_decks', { n: Object.keys(decks.data?.done || {}).length, total: cat.decks.length }),
+    } : {};
+    document.getElementById('tools').innerHTML = MODULES.map(m =>
+      `<a class="hub-card" href="${m.href}"><span class="tile-icon" aria-hidden="true">${m.icon}</span><h3>${esc(t('nav_' + m.id))}</h3><span class="muted small">${esc(t('p_desc_' + m.id))}</span><span class="tile-foot">${esc(progress[m.id] || '…')}</span></a>`).join('') +
+      `<a class="hub-card" href="report-card"><span class="tile-icon" aria-hidden="true">📈</span><h3>${esc(t('nav_report_card'))}</h3><span class="muted small">${esc(t(portal.report ? 'p_desc_report_card' : 'p_desc_my_grades'))}</span></a>`;
+  }
+  render(); onLang(render);
+  [cat, academy, sandbox, decks] = await Promise.all([
+    api('/api/portal/catalog'),
+    api('/api/portal/state/academy'),
+    api('/api/portal/state/sandbox'),
+    api('/api/portal/state/decks'),
+  ]);
+  render();
+</script>
+</body>
+</html>

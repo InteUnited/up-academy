@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="./"><meta name="up-google" content="1"><script>(function () {
+  function check() {
+    fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.v === '49d3f97abf' || sessionStorage.getItem('up-version') === d.v) return;
+      sessionStorage.setItem('up-version', d.v);
+      return fetch(location.href, { cache: 'reload' }).then(function () { location.reload(); });
+    }).catch(function () {});
+  }
+  check();
+  addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+})();</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UP Academy</title>
+<link rel="icon" href="favicon.svg">
+<script>location.replace(new URL('training', document.baseURI));</script>
+</head>
+<body></body>
+</html>

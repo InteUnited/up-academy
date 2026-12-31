@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="./"><meta name="up-google" content="1"><script>(function () {
+  function check() {
+    fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.v === '49d3f97abf' || sessionStorage.getItem('up-version') === d.v) return;
+      sessionStorage.setItem('up-version', d.v);
+      return fetch(location.href, { cache: 'reload' }).then(function () { location.reload(); });
+    }).catch(function () {});
+  }
+  check();
+  addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+})();</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Users · UP Academy</title>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=49d3f97abf"><link rel="stylesheet" href="portal.css?v=49d3f97abf">
+</head>
+<body>
+<main>
+  <div class="page-head"><div><h1 data-i18n="users_title"></h1><div class="muted" id="sub"></div></div>
+    <span class="spacer"></span><button class="btn btn-primary hidden" id="addBtn" data-i18n="add_user"></button></div>
+  <div class="card hidden" id="teamCard"><h2 data-i18n="p_team"></h2><div class="muted small" data-i18n="p_roles_note" style="margin-bottom:10px"></div><div class="table-wrap"><table class="list">
+    <thead><tr><th data-i18n="name"></th><th data-i18n="p_email"></th><th data-i18n="roles"></th><th data-i18n="col_status"></th><th></th></tr></thead>
+    <tbody id="rows"></tbody></table></div></div>
+</main>
+<script type="module">
+  import { boot, api, t, esc, onLang, modal, toast, errorText, portal } from './core.js?v=49d3f97abf';
+  import { ROLES, roleOf, isAdmin, userChangeError } from './rules.mjs?v=49d3f97abf';
+  const me = await boot({ active: 'users' });
+  const team = portal.report;               // moderators, admins and the owner
+  const $ = id => document.getElementById(id);
+  $('teamCard').classList.toggle('hidden', !team);
+  $('addBtn').classList.toggle('hidden', !isAdmin(me));   // only admins add accounts
+  let users = [];
+  async function load() { if (team) users = (await api('/api/users')).users; render(); }
+  // Grey out what this person isn't allowed to change (the server checks it again).
+  const can = (u, change) => !userChangeError(me, u, change);
+  const order = { pending: 0, active: 1, disabled: 2 };   // people waiting come first
+  const option = (r, on) => `<option value="${r}" ${on ? 'selected' : ''}>${esc(t('role_' + r))}</option>`;
+  // Admins pick a role from a list; everyone else just reads it.
+  const roleCell = u => (can(u, { roles: [roleOf(u) === 'staff' ? 'moderator' : 'staff'] })
+    ? `<select class="input" data-role-of style="width:auto" aria-label="${esc(t('roles') + ' ' + u.name)}">${ROLES.map(r => option(r, roleOf(u) === r)).join('')}</select>`
+    : esc(t('role_' + (u.owner ? 'admin' : roleOf(u)))));
+  const STATUS = {
+    pending: () => `<span class="status status-pending_approval">${esc(t('p_waiting'))}</span>`,
+    active: () => `<span class="status status-processed">${esc(t('active'))}</span>`,
+    disabled: () => `<span class="status status-rejected">${esc(t('disabled'))}</span>`,
+  };
+  function render() {
+    $('sub').textContent = t(team ? 'users_sub' : 'users_sub_mine');
+    document.getElementById('rows').innerHTML = [...users].sort((a, b) => order[a.status] - order[b.status]).map(u => `<tr data-id="${u.id}" style="cursor:default">
+      <td><b>${esc(u.name)}</b>${u.owner ? ` <span class="status status-approved">${esc(t('role_owner'))}</span>` : ''}</td><td>${esc(u.username)}</td>
+      <td>${roleCell(u)}</td>
+      <td>${STATUS[u.status]()}</td>
+      <td><div class="row" style="justify-content:flex-end;flex-wrap:nowrap">${can(u, { name: u.name }) ? `<button class="btn btn-sm" data-act="edit">${esc(t('p_edit'))}</button>` : ''}
+        ${can(u, { active: !u.active }) ? (u.status === 'pending'
+          ? `<button class="btn btn-sm btn-primary" data-act="on">${esc(t('p_approve'))}</button><button class="btn btn-sm btn-bad" data-act="off">${esc(t('p_decline'))}</button>`
+          : `<button class="btn btn-sm ${u.active ? 'btn-bad' : ''}" data-act="${u.active ? 'off' : 'on'}">${esc(t(u.active ? 'disable' : 'enable'))}</button>`) : ''}</div></td></tr>`).join('');
+  }
+  const patch = async (id, body) => { try { await api(`/api/users/${id}`, { method: 'PATCH', body }); toast(t('toast_saved')); } catch (ex) { toast(errorText(ex.data?.error || ex.message)); } await load(); };
+  document.getElementById('rows').onchange = e => {
+    const sel = e.target.closest('[data-role-of]'); if (!sel) return;
+    patch(sel.closest('tr').dataset.id, { roles: [sel.value] });
+  };
+  document.getElementById('rows').onclick = async e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const u = users.find(x => x.id == b.closest('tr').dataset.id);
+    if (b.dataset.act !== 'edit') { b.disabled = true; return patch(u.id, { active: b.dataset.act === 'on' }); }
+    await modal({ title: esc(t('p_edit_user')),
+      body: `<div class="field"><label>${esc(t('name'))}</label><input class="input" id="eu_name" value="${esc(u.name)}"></div>`,
+      actions: [{ label: t('cancel') }, { label: t('save'), cls: 'btn-primary', onClick: async m => {
+        try { await api(`/api/users/${u.id}`, { method: 'PATCH', body: { name: m.querySelector('#eu_name').value } }); toast(t('toast_saved')); await load(); }
+        catch (ex) { toast(errorText(ex.data?.error || ex.message), 4000); return false; }
+      } }] });
+  };
+  document.getElementById('addBtn').onclick = async () => {
+    let body;
+    await modal({ title: esc(t('add_user')),
+      body: `<div class="field"><label>${esc(t('name'))}</label><input class="input" id="nu_name"></div>
+        <div class="field"><label>${esc(t('p_email'))}</label><input class="input" type="email" id="nu_user" autocomplete="off"></div>
+        <div class="field"><label>${esc(t('roles'))}</label><select class="input" id="nu_role">${ROLES.map(r => option(r, r === 'staff')).join('')}</select></div>`,
+      actions: [{ label: t('cancel') }, { label: t('save'), cls: 'btn-primary', onClick: async b => {
+        body = { name: b.querySelector('#nu_name').value.trim(), username: b.querySelector('#nu_user').value.trim(),
+          roles: [b.querySelector('#nu_role').value] };
+        try { await api('/api/users', { method: 'POST', body }); toast(t('toast_saved')); load(); }
+        catch (ex) { toast(errorText(ex.data?.error || ex.message), 4000); return false; }
+      } }] });
+  };
+  onLang(render); load();
+</script>
+</body>
+</html>

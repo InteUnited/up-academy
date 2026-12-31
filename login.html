@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="./"><meta name="up-google" content="1"><script>(function () {
+  function check() {
+    fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.v === '49d3f97abf' || sessionStorage.getItem('up-version') === d.v) return;
+      sessionStorage.setItem('up-version', d.v);
+      return fetch(location.href, { cache: 'reload' }).then(function () { location.reload(); });
+    }).catch(function () {});
+  }
+  check();
+  addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+})();</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · UP Academy</title>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="up.css?v=49d3f97abf"><link rel="stylesheet" href="portal.css?v=49d3f97abf">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="logo"><img src="logo.svg" alt="United Porte" height="40"></div>
+    <div style="text-align:center;margin-bottom:18px">
+      <div class="small muted" style="font-weight:700;letter-spacing:.3px" data-i18n="tagline"></div>
+      <h2 style="margin-top:14px" data-i18n="login_title"></h2>
+      <p class="small muted" data-i18n="login_note"></p>
+    </div>
+    <div id="google" style="display:flex;justify-content:center;min-height:44px"></div>
+    <div id="msg" class="alert hidden" role="status" style="margin-top:14px"></div>
+    <div class="row" style="margin-top:18px">
+      <button class="lang-btn" type="button" id="lang"><span aria-hidden="true">🌐</span><span data-i18n="lang_switch"></span></button>
+    </div>
+  </div>
+</div>
+<script type="module">
+  import { applyI18n, toggleLang, onLang, lang, api, errorText, t } from './core.js?v=49d3f97abf';
+  import { CLIENT_ID, API_URL } from './config.js?v=49d3f97abf';
+  const box = document.getElementById('google'), msg = document.getElementById('msg');
+  const say = (text, cls) => { msg.textContent = text; msg.className = 'alert ' + cls; };
+  let status = null;                         // re-shown in the other language when it is switched
+  const show = fn => { status = fn; fn(); };
+  applyI18n();
+  document.getElementById('lang').onclick = toggleLang;
+
+  // Only ever continue to a page of this site.
+  function nextPage() {
+    const home = new URL('training', document.baseURI);
+    try {
+      const next = new URL(new URLSearchParams(location.search).get('next') || home, document.baseURI);
+      return next.origin === location.origin ? next.href : home.href;
+    } catch { return home.href; }
+  }
+  async function signedIn({ credential }) {
+    show(() => say(t('login_checking'), 'alert-info'));
+    try {
+      const r = await api('/api/login', { method: 'POST', body: { credential } });
+      if (r.pending) show(() => say(t('login_pending', { email: r.email }), 'alert-warn'));
+      else location.href = nextPage();
+    } catch (ex) { show(() => say(errorText(ex.message), 'alert-bad')); }
+  }
+  function button() {
+    box.replaceChildren();
+    google.accounts.id.renderButton(box, { theme: 'filled_black', size: 'large', text: 'signin_with', width: 280, locale: lang() });
+  }
+  if (!CLIENT_ID || !API_URL) show(() => say(errorText('not_connected'), 'alert-warn'));
+  else {
+    const s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.onload = () => { google.accounts.id.initialize({ client_id: CLIENT_ID, callback: signedIn }); button(); onLang(button); };
+    s.onerror = () => show(() => say(errorText('google_blocked'), 'alert-bad'));
+    document.head.append(s);
+  }
+  onLang(() => status?.());
+</script>
+</body>
+</html>
